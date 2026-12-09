@@ -1,12 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ぽこふぁーあいこん変換つーる</title>
+<title>ぽこぽこファーム アイコン作成ツール（非公式）</title>
 <style>
   body { font-family: sans-serif; background: #f4f1ea; color: #333; max-width: 520px; margin: 30px auto; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
   h2 { margin-top: 0; font-size: 1.25rem; text-align: center; }
+  .notice { background: #fff8e6; border: 1px solid #e6c67c; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; color: #5c4514; margin-bottom: 16px; line-height: 1.5; }
   .box { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #ddd; }
   input[type="file"] { width: 100%; }
   .controls { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 0.9rem; }
@@ -21,7 +22,11 @@
 </head>
 <body>
 
-<h2>ぽこふぁーあいこん変換つーる</h2>
+<h2>🌱 ぽこぽこファーム アイコン作成ツール</h2>
+
+<div class="notice">
+  ※本ツールは個人で作成した非公式ツールです。『ぽこぽこファーム』制作者の<strong>さたにあ様とは一切関係ありません</strong>。本ツールに関するお問い合わせはワールド制作者様へ送らないようお願いいたします。
+</div>
 
 <div class="box">
   <input type="file" id="fileInput" accept="image/*">
@@ -36,7 +41,7 @@
     <canvas id="previewCanvas" width="32" height="32"></canvas>
   </div>
   <textarea id="outputCode" readonly placeholder="画像を選択するとここに hatake-icon: コードが生成されます"></textarea>
-  <button id="copyBtn">コードをコピーする</button>
+  <button id="copyBtn">📋 コードをコピーする</button>
   <div class="msg" id="statusMsg"></div>
 </div>
 
@@ -73,7 +78,7 @@ satRange.addEventListener('input', () => { if (loadedImage) processImage(); });
 copyBtn.addEventListener('click', () => {
   if (!outputCode.value) return;
   navigator.clipboard.writeText(outputCode.value).then(() => {
-    statusMsg.textContent = 'クリップボードにコピーしました';
+    statusMsg.textContent = 'クリップボードにコピーしました！';
     setTimeout(() => statusMsg.textContent = '', 2500);
   });
 });
