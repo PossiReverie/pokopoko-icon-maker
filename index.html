@@ -68,6 +68,13 @@ let loadedImage = null;
 fileInput.addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
+
+  if (typeof gtag === 'function'){
+    gtag('event', 'select_image_file', {
+      event_category:'engagement',
+      event_label: 'image_selected'
+    });
+  }
   const reader = new FileReader();
   reader.onload = (ev) => {
     const img = new Image();
